@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Master Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .python-icon {
+            color: var(--secondary);
+            margin-right: 15px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(26, 26, 46, 0.9);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-section {
+            flex: 3;
+            min-width: 300px;
+            background: rgba(26, 26, 46, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(26, 26, 46, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: rgba(48, 105, 152, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .code-snippet {
+            background: #1e1e2e;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: rgba(48, 105, 152, 0.3);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: rgba(48, 105, 152, 0.4);
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(48, 105, 152, 0.5);
+        }
+
+        .option.correct {
+            background: rgba(40, 167, 69, 0.3);
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: rgba(220, 53, 69, 0.3);
+            border-color: var(--danger);
+        }
+
+        .option-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(48, 105, 152, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 212, 59, 0.1);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .topic-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .topic-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .topic-item:hover {
+            background: rgba(48, 105, 152, 0.3);
+            transform: translateX(5px);
+        }
+
+        .topic-item.active {
+            background: rgba(48, 105, 152, 0.5);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .topic-icon {
+            margin-right: 12px;
+            color: var(--secondary);
+        }
+
+        .results-section {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0%, var(--dark) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(48, 105, 152, 0.5);
+        }
+
+        .score-inner {
+            width: 160px;
+            height: 160px;
+            background: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .feedback {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .timer i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .highlight {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid var(--info);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .question-type {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(255, 212, 59, 0.2);
+            color: var(--secondary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-python python-icon"></i> Python Master Quiz</h1>
+            <p class="subtitle">Test your knowledge of intermediate to advanced Python concepts with 80 challenging questions covering data types, OOP, advanced functions, and more.</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-value" id="current-question">1</span>
+                <span class="stat-label">Current Question</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="total-questions">80</span>
+                <span class="stat-label">Total Questions</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="correct-count">0</span>
+                <span class="stat-label">Correct Answers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="score">0%</span>
+                <span class="stat-label">Score</span>
+            </div>
+            <div class="timer">
+                <i class="fas fa-clock"></i>
+                <span id="time">00:00</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <section class="quiz-section" id="quiz-section">
+                <div class="question-counter">
+                    <h2>Question <span id="question-number">1</span> of 80</h2>
+                    <div class="question-type" id="question-type">Multiple Choice</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <div class="question-box">
+                    <div class="question-text" id="question-text">
+                        Loading question...
+                    </div>
+                    
+                    <div id="code-container"></div>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be inserted here by JavaScript -->
+                    </div>
+                    
+                    <div class="explanation" id="explanation">
+                        <h3><i class="fas fa-lightbulb"></i> Explanation</h3>
+                        <p id="explanation-text"></p>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" id="prev-btn">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" id="next-btn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-success" id="submit-btn">
+                        <i class="fas fa-check-circle"></i> Submit Quiz
+                    </button>
+                </div>
+            </section>
+            
+            <aside class="sidebar">
+                <h3><i class="fas fa-list-ol"></i> Quiz Topics</h3>
+                <ul class="topic-list" id="topic-list">
+                    <!-- Topics will be inserted here by JavaScript -->
+                </ul>
+                
+                <div style="margin-top: 30px;">
+                    <h3><i class="fas fa-trophy"></i> Quick Actions</h3>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;" id="hint-btn">
+                        <i class="fas fa-lightbulb"></i> Show Hint
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" id="explain-btn">
+                        <i class="fas fa-info-circle"></i> Show Explanation
+                    </button>
+                    <button class="btn btn-danger" style="width: 100%; margin-top: 10px;" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset Quiz
+                    </button>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <h3><i class="fas fa-chart-line"></i> Your Progress</h3>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Correct:</span>
+                            <span id="correct-progress">0</span>
+                        </div>
+                        <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                            <div id="correct-bar" style="height: 100%; width: 0%; background: var(--success); transition: width 0.5s ease;"></div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin: 15px 0 5px;">
+                            <span>Incorrect:</span>
+                            <span id="incorrect-progress">0</span>
+                        </div>
+                        <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                            <div id="incorrect-bar" style="height: 100%; width: 0%; background: var(--danger); transition: width 0.5s ease;"></div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin: 15px 0 5px;">
+                            <span>Unanswered:</span>
+                            <span id="unanswered-progress">80</span>
+                        </div>
+                        <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                            <div id="unanswered-bar" style="height: 100%; width: 100%; background: var(--warning); transition: width 0.5s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        
+        <section class="results-section" id="results-section">
+            <h2><i class="fas fa-trophy"></i> Quiz Completed!</h2>
+            <p>You have finished the Python Master Quiz. Here are your results:</p>
+            
+            <div class="score-circle">
+                <div class="score-inner">
+                    <div class="score-value" id="final-score">0%</div>
+                    <div class="score-label">Final Score</div>
+                </div>
+            </div>
+            
+            <div class="feedback" id="feedback">
+                <h3>Performance Feedback</h3>
+                <p id="feedback-text">Based on your score, you're just getting started with Python. Keep practicing!</p>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <button class="btn btn-primary" id="review-btn">
+                    <i class="fas fa-eye"></i> Review Answers
+                </button>
+                <button class="btn btn-secondary" id="restart-btn" style="margin-left: 15px;">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Quiz Data - Sample questions (in a real app, this would be 80 questions)
+        const quizData = [
+            {
+                id: 1,
+                topic: "Data Types & Variables",
+                type: "multiple-choice",
+                question: "What is the difference between mutable and immutable data types in Python?",
+                code: "",
+                options: [
+                    "Mutable types can be changed after creation, immutable types cannot",
+                    "Immutable types can be changed after creation, mutable types cannot",
+                    "Both can be changed, but mutable types are faster",
+                    "Mutable types are stored in heap, immutable in stack"
+                ],
+                correctAnswer: 0,
+                explanation: "Mutable objects (like lists, dicts, sets) can be modified after creation. Immutable objects (like strings, tuples, integers) cannot be changed once created. When you 'modify' an immutable object, you actually create a new object."
+            },
+            {
+                id: 2,
+                topic: "Collection Data Types",
+                type: "multiple-choice",
+                question: "What is the time complexity of the 'append' operation in Python lists?",
+                code: "",
+                options: [
+                    "O(1) - Constant time",
+                    "O(n) - Linear time",
+                    "O(log n) - Logarithmic time",
+                    "O(n²) - Quadratic time"
+                ],
+                correctAnswer: 0,
+                explanation: "List append operation has O(1) time complexity on average. Python lists are implemented as dynamic arrays that occasionally need to resize, but amortized time is constant."
+            },
+            {
+                id: 3,
+                topic: "Collection Data Types",
+                type: "code-output",
+                question: "What is the output of the following code?",
+                code: `x = [1, 2, 3]
+y = x
+y.append(4)
+print(x)`,
+                options: [
+                    "[1, 2, 3]",
+                    "[1, 2, 3, 4]",
+                    "[4, 3, 2, 1]",
+                    "Error"
+                ],
+                correctAnswer: 1,
+                explanation: "When you assign y = x, both variables reference the same list object. So modifying y also modifies x. To create a true copy, use y = x.copy() or y = list(x)."
+            },
+            {
+                id: 4,
+                topic: "Conditional Statements",
+                type: "multiple-choice",
+                question: "What is the difference between 'is' and '==' operators in Python?",
+                code: "",
+                options: [
+                    "'is' checks identity (same object), '==' checks equality (same value)",
+                    "'is' checks equality, '==' checks identity",
+                    "They are identical and can be used interchangeably",
+                    "'is' is for numbers, '==' is for strings"
+                ],
+                correctAnswer: 0,
+                explanation: "'is' checks if two variables point to the same object in memory (identity). '==' checks if the objects referred to by the variables are equal (equality). Example: a = [1,2]; b = [1,2]; a == b is True, but a is b is False."
+            },
+            {
+                id: 5,
+                topic: "Loops",
+                type: "multiple-choice",
+                question: "What does the 'else' clause do in a Python loop?",
+                code: "",
+                options: [
+                    "Executes when the loop completes normally (no break)",
+                    "Executes when the loop is broken with 'break'",
+                    "Executes after each iteration",
+                    "Executes only if the loop runs at least once"
+                ],
+                correctAnswer: 0,
+                explanation: "The 'else' clause in a Python loop executes only if the loop terminates normally (i.e., not by a 'break' statement). This is unique to Python and often used for search loops."
+            },
+            {
+                id: 6,
+                topic: "Functions",
+                type: "multiple-choice",
+                question: "What are *args and **kwargs used for in Python functions?",
+                code: "",
+                options: [
+                    "*args for variable positional arguments, **kwargs for variable keyword arguments",
+                    "*args for keyword arguments, **kwargs for positional arguments",
+                    "Both are used for keyword arguments",
+                    "They are deprecated and should not be used"
+                ],
+                correctAnswer: 0,
+                explanation: "*args allows you to pass a variable number of positional arguments to a function. **kwargs allows you to pass a variable number of keyword arguments. The single asterisk (*) unpacks sequences, double asterisk (**) unpacks dictionaries."
+            },
+            {
+                id: 7,
+                topic: "OOP",
+                type: "code-output",
+                question: "What is the output of the following code?",
+                code: `class MyClass:
+    def __init__(self, value):
+        self.value = value
+    
+    def __add__(self, other):
+        return MyClass(self.value + other.value)
+
+a = MyClass(10)
+b = MyClass(20)
+c = a + b
+print(c.value)`,
+                options: [
+                    "10",
+                    "20",
+                    "30",
+                    "Error"
+                ],
+                correctAnswer: 2,
+                explanation: "The __add__ method is called when the + operator is used with instances of MyClass. It creates a new MyClass instance with the sum of the values. This is an example of operator overloading in Python."
+            },
+            {
+                id: 8,
+                topic: "Advanced Topics",
+                type: "multiple-choice",
+                question: "What is a decorator in Python?",
+                code: "",
+                options: [
+                    "A function that takes another function and extends its behavior",
+                    "A special syntax for class inheritance",
+                    "A way to add comments to functions",
+                    "A tool for code formatting"
+                ],
+                correctAnswer: 0,
+                explanation: "A decorator is a design pattern in Python that allows a user to add new functionality to an existing object without modifying its structure. Decorators are typically applied to functions using the @decorator_name syntax."
+            }
+        ];
+
+        // Initialize quiz variables
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let correctAnswers = 0;
+        let quizCompleted = false;
+        let startTime = new Date();
+        let timerInterval;
+
+        // DOM Elements
+        const questionText = document.getElementById('question-text');
+        const questionNumber = document.getElementById('question-number');
+        const currentQuestionElement = document.getElementById('current-question');
+        const correctCountElement = document.getElementById('correct-count');
+        const scoreElement = document.getElementById('score');
+        const optionsContainer = document.getElementById('options-container');
+        const codeContainer = document.getElementById('code-container');
+        const progressFill = document.getElementById('progress-fill');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const quizSection = document.getElementById('quiz-section');
+        const resultsSection = document.getElementById('results-section');
+        const finalScoreElement = document.getElementById('final-score');
+        const feedbackText = document.getElementById('feedback-text');
+        const reviewBtn = document.getElementById('review-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const explanationDiv = document.getElementById('explanation');
+        const explanationText = document.getElementById('explanation-text');
+        const explainBtn = document.getElementById('explain-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const questionTypeElement = document.getElementById('question-type');
+        const topicList = document.getElementById('topic-list');
+        const timeElement = document.getElementById('time');
+        const correctProgress = document.getElementById('correct-progress');
+        const incorrectProgress = document.getElementById('incorrect-progress');
+        const unansweredProgress = document.getElementById('unanswered-progress');
+        const correctBar = document.getElementById('correct-bar');
+        const incorrectBar = document.getElementById('incorrect-bar');
+        const unansweredBar = document.getElementById('unanswered-bar');
+
+        // Initialize quiz
+        function initQuiz() {
+            // Start timer
+            startTimer();
+            
+            // Generate topic list
+            generateTopicList();
+            
+            // Load first question
+            loadQuestion(currentQuestionIndex);
+            
+            // Update progress bars
+            updateProgressBars();
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Start the timer
+        function startTimer() {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // Update timer display
+        function updateTimer() {
+            const currentTime = new Date();
+            const elapsed = Math.floor((currentTime - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            timeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Generate topic list in sidebar
+        function generateTopicList() {
+            const topics = [...new Set(quizData.map(q => q.topic))];
+            topicList.innerHTML = '';
+            
+            topics.forEach(topic => {
+                const li = document.createElement('li');
+                li.className = 'topic-item';
+                li.innerHTML = `
+                    <i class="fas fa-code topic-icon"></i>
+                    <span>${topic}</span>
+                `;
+                topicList.appendChild(li);
+            });
+        }
+
+        // Load a question
+        function loadQuestion(index) {
+            const question = quizData[index];
+            
+            // Update question number
+            questionNumber.textContent = index + 1;
+            currentQuestionElement.textContent = index + 1;
+            
+            // Update question type
+            questionTypeElement.textContent = question.type === 'code-output' ? 'Code Output' : 'Multiple Choice';
+            
+            // Update question text
+            questionText.textContent = question.question;
+            
+            // Update code snippet if present
+            if (question.code && question.code.trim() !== '') {
+                codeContainer.innerHTML = `<div class="code-snippet">${question.code}</div>`;
+                codeContainer.style.display = 'block';
+            } else {
+                codeContainer.innerHTML = '';
+                codeContainer.style.display = 'none';
+            }
+            
+            // Clear and generate options
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[index] === optionIndex) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-label">${String.fromCharCode(65 + optionIndex)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(optionIndex));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Hide explanation
+            explanationDiv.classList.remove('show');
+            
+            // Update button states
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === quizData.length - 1;
+            
+            // Update progress bar
+            const progress = ((index + 1) / quizData.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            
+            // Highlight current topic
+            highlightCurrentTopic(question.topic);
+        }
+
+        // Highlight current topic in sidebar
+        function highlightCurrentTopic(currentTopic) {
+            const topicItems = document.querySelectorAll('.topic-item');
+            topicItems.forEach(item => {
+                if (item.textContent.includes(currentTopic)) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Select an option
+        function selectOption(optionIndex) {
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Mark the selected option
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Store user's answer
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Update progress bars
+            updateProgressBars();
+            
+            // If quiz is completed, check answer immediately
+            if (quizCompleted) {
+                checkAnswer(currentQuestionIndex);
+            }
+        }
+
+        // Check if answer is correct
+        function checkAnswer(questionIndex) {
+            const question = quizData[questionIndex];
+            const userAnswer = userAnswers[questionIndex];
+            
+            if (userAnswer === null) return false;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('correct', 'incorrect');
+                if (index === question.correctAnswer) {
+                    option.classList.add('correct');
+                } else if (index === userAnswer && userAnswer !== question.correctAnswer) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            return userAnswer === question.correctAnswer;
+        }
+
+        // Show explanation
+        function showExplanation() {
+            const question = quizData[currentQuestionIndex];
+            explanationText.textContent = question.explanation;
+            explanationDiv.classList.add('show');
+        }
+
+        // Show hint
+        function showHint() {
+            const question = quizData[currentQuestionIndex];
+            const correctAnswer = question.correctAnswer;
+            const hint = `Hint: The correct answer is option ${String.fromCharCode(65 + correctAnswer)}`;
+            
+            // Create a temporary hint popup
+            const hintPopup = document.createElement('div');
+            hintPopup.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--warning);
+                color: #000;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 1000;
+                font-weight: bold;
+                max-width: 300px;
+                animation: fadeIn 0.3s ease;
+            `;
+            hintPopup.textContent = hint;
+            document.body.appendChild(hintPopup);
+            
+            // Remove hint after 3 seconds
+            setTimeout(() => {
+                hintPopup.style.animation = 'fadeOut 0.5s ease';
+                setTimeout(() => document.body.removeChild(hintPopup), 500);
+            }, 3000);
+        }
+
+        // Update progress bars
+        function updateProgressBars() {
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unanswered++;
+                } else if (answer === quizData[index].correctAnswer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+            
+            // Update counts
+            correctCountElement.textContent = correct;
+            correctProgress.textContent = correct;
+            incorrectProgress.textContent = incorrect;
+            unansweredProgress.textContent = unanswered;
+            
+            // Calculate percentage
+            const total = quizData.length;
+            const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+            scoreElement.textContent = `${score}%`;
+            
+            // Update progress bars
+            const correctPercent = (correct / total) * 100;
+            const incorrectPercent = (incorrect / total) * 100;
+            const unansweredPercent = (unanswered / total) * 100;
+            
+            correctBar.style.width = `${correctPercent}%`;
+            incorrectBar.style.width = `${incorrectPercent}%`;
+            unansweredBar.style.width = `${unansweredPercent}%`;
+        }
+
+        // Navigate to next question
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+                
+                // Check answer if quiz is completed
+                if (quizCompleted) {
+                    checkAnswer(currentQuestionIndex);
+                }
+            }
+        }
+
+        // Navigate to previous question
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+                
+                // Check answer if quiz is completed
+                if (quizCompleted) {
+                    checkAnswer(currentQuestionIndex);
+                }
+            }
+        }
+
+        // Submit the quiz
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            quizCompleted = true;
+            
+            // Calculate final score
+            let correct = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correctAnswer) {
+                    correct++;
+                }
+            });
+            
+            const score = Math.round((correct / quizData.length) * 100);
+            
+            // Show results section
+            quizSection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            
+            // Update final score
+            finalScoreElement.textContent = `${score}%`;
+            
+            // Update feedback
+            let feedback = "";
+            if (score >= 90) {
+                feedback = "Outstanding! You're a Python expert!";
+            } else if (score >= 75) {
+                feedback = "Excellent work! You have strong Python knowledge.";
+            } else if (score >= 60) {
+                feedback = "Good job! You have a solid understanding of Python.";
+            } else if (score >= 40) {
+                feedback = "Not bad! Keep practicing to improve your skills.";
+            } else {
+                feedback = "Keep learning! Review the topics and try again.";
+            }
+            feedbackText.textContent = feedback;
+            
+            // Check all answers
+            checkAnswer(currentQuestionIndex);
+        }
+
+        // Review answers
+        function reviewAnswers() {
+            quizSection.style.display = 'block';
+            resultsSection.style.display = 'none';
+            currentQuestionIndex = 0;
+            loadQuestion(currentQuestionIndex);
+            checkAnswer(currentQuestionIndex);
+            showExplanation();
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            // Reset variables
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            correctAnswers = 0;
+            quizCompleted = false;
+            startTime = new Date();
+            
+            // Reset UI
+            quizSection.style.display = 'block';
+            resultsSection.style.display = 'none';
+            
+            // Restart timer
+            clearInterval(timerInterval);
+            startTimer();
+            
+            // Reload first question
+            loadQuestion(currentQuestionIndex);
+            
+            // Update progress bars
+            updateProgressBars();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            prevBtn.addEventListener('click', prevQuestion);
+            nextBtn.addEventListener('click', nextQuestion);
+            submitBtn.addEventListener('click', submitQuiz);
+            reviewBtn.addEventListener('click', reviewAnswers);
+            restartBtn.addEventListener('click', restartQuiz);
+            resetBtn.addEventListener('click', restartQuiz);
+            explainBtn.addEventListener('click', showExplanation);
+            hintBtn.addEventListener('click', showHint);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    if (currentQuestionIndex < quizData.length - 1) {
+                        nextQuestion();
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    if (currentQuestionIndex > 0) {
+                        prevQuestion();
+                    }
+                } else if (e.key >= '1' && e.key <= '4') {
+                    const optionIndex = parseInt(e.key) - 1;
+                    if (optionIndex < quizData[currentQuestionIndex].options.length) {
+                        selectOption(optionIndex);
+                    }
+                } else if (e.key === 'Enter' && quizCompleted) {
+                    submitQuiz();
+                }
+            });
+        }
+
+        // Initialize the quiz when page loads
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
